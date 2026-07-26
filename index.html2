@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小香猪洗澡游戏</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(#c9efff,#fff6ed);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:"Microsoft YaHei";
+}
+
+
+.game{
+    width:900px;
+    height:650px;
+    background:#fff;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 20px 50px #999;
+    position:relative;
+}
+
+
+/* 浴室背景 */
+
+.room{
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle,#fff 2px,transparent 3px);
+}
+
+
+/* 小猪 */
+
+.pig{
+    position:absolute;
+    left:330px;
+    top:220px;
+    width:260px;
+    height:220px;
+    transition:.5s;
+}
+
+
+/* 身体 */
+
+.body{
+    position:absolute;
+    width:220px;
+    height:150px;
+    background:#f8a7b7;
+    border-radius:60% 55% 50% 50%;
+    left:30px;
+    top:60px;
+    box-shadow:
+    inset -20px -20px 30px #e78fa2;
+}
+
+
+/* 头 */
+
+.head{
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:#ffb6c5;
+    border-radius:50%;
+    left:0;
+    top:40px;
+}
+
+
+/* 耳朵 */
+
+.ear{
+    position:absolute;
+    width:50px;
+    height:70px;
+    background:#ed91a5;
+    border-radius:50%;
+}
+
+.ear.left{
+    left:-10px;
+    top:20px;
+    transform:rotate(-30deg);
+}
+
+.ear.right{
+    left:75px;
+    top:15px;
+    transform:rotate(20deg);
+}
+
+
+/* 眼睛 */
+
+.eye{
+    position:absolute;
+    width:15px;
+    height:15px;
+    background:#222;
+    border-radius:50%;
+    left:65px;
+    top:70px;
+}
+
+
+/* 鼻子 */
+
+.nose{
+    position:absolute;
+    width:55px;
+    height:40px;
+    background:#f08ca0;
+    border-radius:50%;
+    left:65px;
+    top:95px;
+}
+
+
+/* 泡泡 */
+
+.foam{
+    position:absolute;
+    width:240px;
+    height:160px;
+    background:
+    radial-gradient(circle,#fff 15px,transparent 17px);
+    opacity:0;
+    transition:.5s;
+}
+
+
+/* 水 */
+
+.water{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:130px;
+    background:#8edcff88;
+}
+
+
+/* 工具 */
+
+.tools{
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+
+button{
+
+    padding:15px 25px;
+    border:0;
+    border-radius:20px;
+    background:#ff9fb5;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+
+/* 状态 */
+
+.info{
+
+position:absolute;
+top:20px;
+left:20px;
+background:white;
+padding:15px 25px;
+border-radius:20px;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="game">
+
+
+<div class="room">
+
+
+<div class="info" id="text">
+小香猪正在等你洗澡 ❤️
+</div>
+
+
+<div class="pig" id="pig">
+
+
+<div class="foam" id="foam"></div>
+
+
+<div class="ear left"></div>
+<div class="ear right"></div>
+
+
+<div class="head">
+<div class="eye"></div>
+<div class="nose"></div>
+</div>
+
+
+<div class="body"></div>
+
+
+</div>
+
+
+<div class="water"></div>
+
+
+<div class="tools">
+
+<button onclick="foam()">🧽 浴花泡沫</button>
+
+<button onclick="wash()">🚿 淋浴冲洗</button>
+
+<button onclick="rub()">🖐 搓泥巴</button>
+
+<button onclick="belly()">🤏 捏肚子</button>
+
+<button onclick="dry()">💨 吹干毛发</button>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+let stage=0;
+
+
+function foam(){
+
+stage=1;
+
+document.getElementById("foam").style.opacity=1;
+
+document.getElementById("text").innerHTML=
+"小猪身上都是香香泡泡，好舒服～";
+
+}
+
+
+function wash(){
+
+stage=2;
+
+document.getElementById("foam").style.opacity=0;
+
+document.getElementById("text").innerHTML=
+"淋浴水流冲掉泡沫，小猪甩甩耳朵";
+
+
+}
+
+
+function rub(){
+
+stage=3;
+
+let pig=document.getElementById("pig");
+
+pig.style.transform=
+"rotate(90deg)";
+
+document.getElementById("text").innerHTML=
+"小猪侧躺下来，让你轻轻搓泥巴";
+
+
+}
+
+
+
+function belly(){
+
+document.getElementById("text").innerHTML=
+"小猪肚子软软的，被摸得开心眯眼 ❤️";
+
+document.getElementById("pig").style.scale=
+"1.05";
+
+
+setTimeout(()=>{
+
+document.getElementById("pig").style.scale="1";
+
+},500);
+
+
+}
+
+
+
+function dry(){
+
+stage=4;
+
+let pig=document.getElementById("pig");
+
+pig.style.transform="rotate(0deg)";
+
+document.getElementById("text").innerHTML=
+"吹干完成！小猪毛发蓬松又干净啦 🐷";
+
+
+}
+
+
+</script>
+
+
+</body>
+</html>
